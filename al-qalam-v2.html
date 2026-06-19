@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Al-Qalam Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green-dark: #1a4731;
+  --green-mid: #2d6a4f;
+  --green-light: #40916c;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --cream: #fdf6e3;
+  --cream-dark: #f0e6c8;
+  --white: #ffffff;
+  --text-dark: #1a2e1f;
+  --text-mid: #3a5a40;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins',sans-serif; background:var(--cream); color:var(--text-dark); }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  padding: 36px 20px 28px;
+  text-align: center;
+}
+.bismillah { font-family:'Amiri',serif; font-size:2rem; color:var(--gold-light); margin-bottom:8px; }
+header h1 { font-family:'Amiri',serif; font-size:2.6rem; color:var(--white); }
+header h1 span { color:var(--gold); }
+header p { color:var(--cream-dark); font-size:0.9rem; margin-top:4px; }
+.gold-line { width:80px; height:3px; background:linear-gradient(to right,var(--gold),var(--gold-light),var(--gold)); margin:14px auto 0; border-radius:2px; }
+
+/* NAV */
+nav {
+  background: var(--green-dark);
+  display: flex; flex-wrap: wrap;
+  justify-content: center; gap:4px;
+  padding: 10px 12px;
+  position: sticky; top:0; z-index:100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+nav a {
+  color:var(--cream-dark); text-decoration:none;
+  padding:6px 12px; border-radius:20px;
+  font-size:0.78rem; font-weight:600;
+  transition:all 0.2s;
+}
+nav a:hover, nav a.active { background:var(--gold); color:var(--green-dark); }
+
+/* PAGES */
+.page { display:none; max-width:900px; margin:30px auto; padding:0 16px 40px; }
+.page.active { display:block; }
+
+/* CARD */
+.card {
+  background:var(--white); border-radius:16px;
+  padding:26px 22px; border-left:5px solid var(--gold);
+  box-shadow:0 4px 20px rgba(26,71,49,0.10);
+  margin-bottom:26px;
+}
+.sec-title { font-family:'Amiri',serif; font-size:1.6rem; color:var(--green-dark); margin-bottom:4px; display:flex; align-items:center; gap:10px; }
+.sec-sub { color:var(--gold); font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:14px; }
+.divider { height:2px; background:linear-gradient(to right,var(--gold),transparent); margin:10px 0 16px; }
+
+/* ── QURAN PAGE ── */
+.surah-selector {
+  display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; align-items:center;
+}
+.surah-selector select {
+  flex:1; min-width:200px;
+  padding:10px 14px; border-radius:10px;
+  border:2px solid var(--green-mid);
+  background:var(--cream); color:var(--text-dark);
+  font-size:0.9rem; font-family:'Poppins',sans-serif;
+  cursor:pointer;
+}
+.btn {
+  background:var(--green-dark); color:var(--gold-light);
+  border:none; padding:10px 20px; border-radius:10px;
+  font-size:0.85rem; font-weight:600; cursor:pointer;
+  transition:all 0.2s;
+}
+.btn:hover { background:var(--gold); color:var(--green-dark); }
+.btn-small {
+  background:var(--cream); color:var(--green-dark);
+  border:1px solid var(--green-mid); padding:6px 14px;
+  border-radius:8px; font-size:0.8rem; cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-small:hover { background:var(--green-dark); color:var(--gold-light); }
+
+.surah-info {
+  background:linear-gradient(135deg,var(--green-dark),var(--green-mid));
+  border-radius:14px; padding:20px; text-align:center; margin-bottom:20px;
+}
+.surah-name-ar { font-family:'Amiri',serif; font-size:2.2rem; color:var(--gold-light); }
+.surah-meta { color:var(--cream-dark); font-size:0.85rem; margin-top:6px; }
+
+#ayat-container { }
+.ayat-item {
+  background:var(--cream); border-radius:12px;
+  padding:18px; margin-bottom:14px;
+  border:1px solid var(--cream-dark);
+  transition:border-color 0.2s;
+}
+.ayat-item:hover { border-color:var(--gold); }
+.ayat-number {
+  display:inline-block; background:var(--green-dark);
+  color:var(--gold-light); border-radius:50%;
+  width:30px; height:30px; text-align:center; line-height:30px;
+  font-size:0.75rem; font-weight:700; margin-bottom:10px;
+}
+.ayat-arabic {
+  font-family:'Amiri',serif; font-size:1.7rem;
+  color:var(--green-dark); line-height:2.2;
+  text-align:right; direction:rtl; margin-bottom:10px;
+}
+.ayat-urdu {
+  font-size:0.88rem; color:var(--text-mid);
+  line-height:1.8; border-top:1px solid var(--cream-dark);
+  padding-top:8px; direction:rtl; text-align:right;
+}
+.ayat-english {
+  font-size:0.82rem; color:#666;
+  line-height:1.7; border-top:1px solid var(--cream-dark);
+  padding-top:8px; display:none;
+}
+.show-english { display:block !important; }
+
+#loading-msg {
+  text-align:center; padding:30px;
+  color:var(--green-mid); font-size:0.95rem;
+}
+.spinner {
+  width:36px; height:36px; border:4px solid var(--cream-dark);
+  border-top-color:var(--green-mid); border-radius:50%;
+  animation:spin 0.8s linear infinite; margin:0 auto 12px;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.pagination { display:flex; gap:8px; justify-content:center; margin-top:20px; flex-wrap:wrap; }
+.page-btn {
+  background:var(--white); border:2px solid var(--green-mid);
+  color:var(--green-dark); padding:6px 14px;
+  border-radius:8px; cursor:pointer; font-size:0.82rem; font-weight:600;
+}
+.page-btn:hover, .page-btn.active { background:var(--green-dark); color:var(--gold-light); border-color:var(--green-dark); }
+
+/* ── TARJUMA PAGE ── */
+.word-grid { display:flex; flex-wrap:wrap; gap:10px; direction:rtl; }
+.word-card {
+  background:var(--cream); border:2px solid var(--cream-dark);
+  border-radius:12px; padding:14px 16px; text-align:center;
+  min-width:90px; cursor:pointer; transition:all 0.2s;
+}
+.word-card:hover { border-color:var(--gold); background:var(--white); }
+.word-card .arabic { font-family:'Amiri',serif; font-size:1.5rem; color:var(--green-dark); }
+.word-card .urdu { font-size:0.75rem; color:var(--text-mid); margin-top:4px; }
+.word-card .english { font-size:0.7rem; color:#888; margin-top:2px; }
+
+/* ── HADEES PAGE ── */
+.hadees-box {
+  background:linear-gradient(135deg,var(--green-dark),var(--green-mid));
+  border-radius:14px; padding:24px; color:var(--white); position:relative; margin-bottom:16px;
+}
+.hadees-box::before { content:'❝'; font-size:3.5rem; color:var(--gold); opacity:0.25; position:absolute; top:10px; left:16px; line-height:1; }
+.hadees-text { font-size:0.95rem; line-height:1.9; color:var(--cream); padding-top:16px; margin-bottom:8px; }
+.hadees-arabic { font-family:'Amiri',serif; font-size:1.3rem; color:var(--gold-light); direction:rtl; text-align:right; margin-bottom:8px; }
+.hadees-ref { color:var(--gold-light); font-size:0.78rem; font-weight:600; }
+
+/* ── NAMAZ ── */
+.prayer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
+.prayer-card { background:linear-gradient(135deg,var(--green-dark),var(--green-mid)); color:var(--white); border-radius:14px; padding:18px 12px; text-align:center; }
+.p-name { font-weight:700; color:var(--gold-light); font-size:1rem; margin-bottom:4px; }
+.p-time { font-size:0.82rem; color:var(--cream-dark); }
+.p-rakaat { margin-top:8px; font-size:0.75rem; color:var(--gold); background:rgba(0,0,0,0.2); border-radius:8px; padding:3px 8px; display:inline-block; }
+
+/* ── SUNNATAIN ── */
+.sunnah-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+.sunnah-item { display:flex; align-items:center; gap:10px; background:var(--cream); border-radius:10px; padding:10px 14px; border:1px solid var(--cream-dark); font-size:0.85rem; }
+.sunnah-num { background:var(--green-dark); color:var(--gold-light); border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700; flex-shrink:0; }
+
+/* ── TASKS ── */
+.task-item {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 0; border-bottom:1px solid var(--cream-dark);
+  cursor:pointer; user-select:none;
+}
+.task-item:last-child { border-bottom:none; }
+.task-check {
+  width:24px; height:24px; border-radius:6px;
+  border:2px solid var(--green-mid); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.2s; font-size:0.85rem;
+}
+.task-item.done .task-check { background:var(--green-mid); border-color:var(--green-mid); color:white; }
+.task-item.done .task-label { text-decoration:line-through; color:#999; }
+.task-label { font-size:0.88rem; }
+.task-progress { background:var(--cream-dark); border-radius:10px; height:8px; margin-top:16px; overflow:hidden; }
+.task-bar { background:linear-gradient(to right,var(--green-mid),var(--gold)); height:100%; border-radius:10px; transition:width 0.3s; }
+.task-count { font-size:0.8rem; color:var(--text-mid); margin-top:6px; }
+
+/* ── TASBEEHAT ── */
+.tasbeeh-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.tasbeeh-card {
+  background:var(--cream); border-radius:14px; padding:20px; text-align:center;
+  border:2px solid var(--cream-dark); transition:all 0.2s; cursor:pointer;
+}
+.tasbeeh-card:hover { border-color:var(--gold); transform:translateY(-2px); }
+.tasbeeh-arabic { font-family:'Amiri',serif; font-size:1.5rem; color:var(--green-dark); margin-bottom:6px; }
+.tasbeeh-meaning { font-size:0.78rem; color:var(--text-mid); margin-bottom:12px; }
+.tasbeeh-counter {
+  background:var(--green-dark); color:var(--gold-light);
+  border-radius:12px; padding:8px 20px; font-size:1.1rem;
+  font-weight:700; display:inline-block; margin-bottom:8px; min-width:60px;
+}
+.tasbeeh-target { font-size:0.75rem; color:var(--text-mid); }
+.tasbeeh-btns { display:flex; gap:6px; justify-content:center; margin-top:10px; }
+.t-btn { background:var(--green-mid); color:white; border:none; border-radius:8px; padding:6px 14px; cursor:pointer; font-size:0.82rem; transition:all 0.2s; }
+.t-btn:hover { background:var(--green-dark); }
+.t-reset { background:var(--cream-dark); color:var(--text-dark); }
+.t-reset:hover { background:#ddd; }
+.tasbeeh-done { background:linear-gradient(135deg,var(--gold),var(--gold-light)) !important; }
+.tasbeeh-done .tasbeeh-arabic { color:var(--green-dark); }
+
+/* ── SELF IMPROVEMENT ── */
+.improve-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+.improve-card { background:linear-gradient(160deg,var(--green-dark),var(--green-light)); border-radius:14px; padding:20px 16px; color:var(--white); text-align:center; }
+.improve-icon { font-size:2rem; margin-bottom:8px; }
+.improve-title { font-weight:600; color:var(--gold-light); margin-bottom:6px; font-size:0.92rem; }
+.improve-desc { font-size:0.78rem; color:var(--cream-dark); line-height:1.6; }
+
+/* FOOTER */
+footer { background:var(--green-dark); color:var(--cream-dark); text-align:center; padding:22px 16px; font-size:0.82rem; margin-top:20px; }
+footer span { color:var(--gold); font-weight:600; }
+
+@media(max-width:600px) {
+  header h1 { font-size:2rem; }
+  .bismillah { font-size:1.5rem; }
+  .ayat-arabic { font-size:1.4rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <h1>Al-<span>Qalam</span> Platform</h1>
+  <p>Your Complete Islamic Learning Companion</p>
+  <div class="gold-line"></div>
+</header>
+
+<nav>
+  <a href="#" class="active" onclick="showPage('quran',this)">📖 Quran</a>
+  <a href="#" onclick="showPage('tarjuma',this)">📝 Tarjuma</a>
+  <a href="#" onclick="showPage('hadees',this)">📚 Hadees</a>
+  <a href="#" onclick="showPage('namaz',this)">⏰ Namaz</a>
+  <a href="#" onclick="showPage('sunnatain',this)">🌟 Sunnatain</a>
+  <a href="#" onclick="showPage('tasks',this)">✅ Tasks</a>
+  <a href="#" onclick="showPage('tasbeehat',this)">📿 Tasbeehat</a>
+  <a href="#" onclick="showPage('improvement',this)">💪 Self Improvement</a>
+</nav>
+
+<!-- ══ QURAN PAGE ══ -->
+<div class="page active" id="page-quran">
+  <div class="card">
+    <div class="sec-title">📖 Pura Quran</div>
+    <div class="sec-sub">114 Surahs — Arabic + Urdu Tarjuma</div>
+    <div class="divider"></div>
+    <div class="surah-selector">
+      <select id="surah-select" onchange="loadSurah()">
+        <option value="">-- Surah chunein --</option>
+      </select>
+      <button class="btn" onclick="loadSurah()">Load Surah</button>
+      <button class="btn-small" id="toggle-eng" onclick="toggleEnglish()">English ON/OFF</button>
+    </div>
+    <div id="surah-info-box" style="display:none;" class="surah-info">
+      <div class="surah-name-ar" id="surah-ar-name"></div>
+      <div class="surah-meta" id="surah-meta-text"></div>
+    </div>
+    <div id="ayat-container">
+      <div style="text-align:center; padding:40px; color:var(--text-mid);">
+        <div style="font-size:2rem; margin-bottom:10px;">📖</div>
+        Upar se koi bhi Surah chunein aur Quran parhein
+      </div>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- ══ TARJUMA PAGE ══ -->
+<div class="page" id="page-tarjuma">
+  <div class="card">
+    <div class="sec-title">📝 Lafzi Tarjuma</div>
+    <div class="sec-sub">Word by Word — Al-Fatiha</div>
+    <div class="divider"></div>
+    <div class="word-grid">
+      <div class="word-card"><div class="arabic">بِسْمِ</div><div class="urdu">نام سے</div><div class="english">In the name</div></div>
+      <div class="word-card"><div class="arabic">اللهِ</div><div class="urdu">اللہ کے</div><div class="english">of Allah</div></div>
+      <div class="word-card"><div class="arabic">الرَّحْمٰنِ</div><div class="urdu">بڑے مہربان</div><div class="english">the Most Gracious</div></div>
+      <div class="word-card"><div class="arabic">الرَّحِيْمِ</div><div class="urdu">نہایت رحم والے</div><div class="english">the Most Merciful</div></div>
+      <div class="word-card"><div class="arabic">اَلْحَمْدُ</div><div class="urdu">تمام تعریفیں</div><div class="english">All praise</div></div>
+      <div class="word-card"><div class="arabic">لِلّٰهِ</div><div class="urdu">اللہ کے لیے</div><div class="english">is for Allah</div></div>
+      <div class="word-card"><div class="arabic">رَبِّ</div><div class="urdu">پروردگار</div><div class="english">Lord</div></div>
+      <div class="word-card"><div class="arabic">الْعٰلَمِيْنَ</div><div class="urdu">تمام جہانوں کا</div><div class="english">of all worlds</div></div>
+      <div class="word-card"><div class="arabic">اَلرَّحْمٰنِ</div><div class="urdu">بڑے مہربان</div><div class="english">The Most Gracious</div></div>
+      <div class="word-card"><div class="arabic">اَلرَّحِيْمِ</div><div class="urdu">رحم والے</div><div class="english">The Most Merciful</div></div>
+      <div class="word-card"><div class="arabic">مٰلِكِ</div><div class="urdu">مالک</div><div class="english">Master</div></div>
+      <div class="word-card"><div class="arabic">يَوْمِ</div><div class="urdu">دن کے</div><div class="english">of the Day</div></div>
+      <div class="word-card"><div class="arabic">الدِّيْنِ</div><div class="urdu">جزا کے</div><div class="english">of Judgment</div></div>
+      <div class="word-card"><div class="arabic">اِيَّاكَ</div><div class="urdu">تجھی کو</div><div class="english">You alone</div></div>
+      <div class="word-card"><div class="arabic">نَعْبُدُ</div><div class="urdu">ہم عبادت کرتے ہیں</div><div class="english">we worship</div></div>
+      <div class="word-card"><div class="arabic">وَاِيَّاكَ</div><div class="urdu">اور تجھی سے</div><div class="english">and You alone</div></div>
+      <div class="word-card"><div class="arabic">نَسْتَعِيْنُ</div><div class="urdu">ہم مدد مانگتے ہیں</div><div class="english">we seek help</div></div>
+      <div class="word-card"><div class="arabic">اِهْدِنَا</div><div class="urdu">ہمیں ہدایت دے</div><div class="english">Guide us</div></div>
+      <div class="word-card"><div class="arabic">الصِّرَاطَ</div><div class="urdu">راستہ</div><div class="english">the path</div></div>
+      <div class="word-card"><div class="arabic">الْمُسْتَقِيْمَ</div><div class="urdu">سیدھا</div><div class="english">straight</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HADEES PAGE ══ -->
+<div class="page" id="page-hadees">
+  <div class="card">
+    <div class="sec-title">📚 Ahadees</div>
+    <div class="sec-sub">Selected Prophetic Narrations</div>
+    <div class="divider"></div>
+
+    <div class="hadees-box">
+      <div class="hadees-arabic">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ</div>
+      <div class="hadees-text">Amaal ka daromadaar niyyat par hai. Har insaan ko wahi milega jo usne niyyat ki.</div>
+      <div class="hadees-ref">— Sahih Bukhari, Hadees No. 1</div>
+    </div>
+
+    <div class="hadees-box" style="margin-top:14px;">
+      <div class="hadees-arabic">الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ</div>
+      <div class="hadees-text">Musalman woh hai jis ki zubaan aur haath se dusre Musalman mehfooz rahein.</div>
+      <div class="hadees-ref">— Sahih Bukhari, Hadees No. 10</div>
+    </div>
+
+    <div class="hadees-box" style="margin-top:14px;">
+      <div class="hadees-arabic">لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ</div>
+      <div class="hadees-text">Tum mein se koi musalman momin nahi ho sakta jab tak woh apne bhai ke liye woh na chahe jo apne liye chahta hai.</div>
+      <div class="hadees-ref">— Sahih Bukhari, Hadees No. 13</div>
+    </div>
+
+    <div class="hadees-box" style="margin-top:14px;">
+      <div class="hadees-arabic">الطَّهُورُ شَطْرُ الْإِيمَانِ</div>
+      <div class="hadees-text">Paaki aadha iman hai.</div>
+      <div class="hadees-ref">— Sahih Muslim, Hadees No. 223</div>
+    </div>
+
+    <div class="hadees-box" style="margin-top:14px;">
+      <div class="hadees-arabic">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</div>
+      <div class="hadees-text">Tum mein sabse behtar woh hai jo Quran seekhe aur sikhaye.</div>
+      <div class="hadees-ref">— Sahih Bukhari, Hadees No. 5027</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NAMAZ PAGE ══ -->
+<div class="page" id="page-namaz">
+  <div class="card">
+    <div class="sec-title">⏰ Namaz Reminder</div>
+    <div class="sec-sub">5 Daily Prayers</div>
+    <div class="divider"></div>
+    <div class="prayer-grid">
+      <div class="prayer-card">
+        <div style="font-size:1.8rem;">🌅</div>
+        <div class="p-name">Fajr</div>
+        <div class="p-time">Subah Sadiq se Sunrise tak</div>
+        <div class="p-rakaat">2 Sunnah + 2 Farz</div>
+      </div>
+      <div class="prayer-card">
+        <div style="font-size:1.8rem;">☀️</div>
+        <div class="p-name">Zuhr</div>
+        <div class="p-time">Dopahar</div>
+        <div class="p-rakaat">4+4 Farz+2+2 Sunnah</div>
+      </div>
+      <div class="prayer-card">
+        <div style="font-size:1.8rem;">🌤️</div>
+        <div class="p-name">Asr</div>
+        <div class="p-time">Sham se pehle</div>
+        <div class="p-rakaat">4 Sunnah + 4 Farz</div>
+      </div>
+      <div class="prayer-card">
+        <div style="font-size:1.8rem;">🌇</div>
+        <div class="p-name">Maghrib</div>
+        <div class="p-time">Sunset ke baad</div>
+        <div class="p-rakaat">3 Farz + 2 Sunnah + 2 Nafl</div>
+      </div>
+      <div class="prayer-card">
+        <div style="font-size:1.8rem;">🌙</div>
+        <div class="p-name">Isha</div>
+        <div class="p-time">Raat</div>
+        <div class="p-rakaat">4+4 Farz+2+2+3 Witr</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px; border-left-color:var(--green-mid);">
+      <div style="font-weight:600; color:var(--green-dark); margin-bottom:10px;">📿 Namaz ke baad ka Azkar</div>
+      <div style="font-family:'Amiri',serif; font-size:1.3rem; color:var(--green-dark); direction:rtl; text-align:right; margin-bottom:6px;">سُبْحَانَ اللهِ × 33 | اَلْحَمْدُ لِلّٰهِ × 33 | اَللهُ اَكْبَرُ × 34</div>
+      <div style="font-size:0.82rem; color:var(--text-mid);">Har farz namaz ke baad yeh tasbeehat parhein</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUNNATAIN PAGE ══ -->
+<div class="page" id="page-sunnatain">
+  <div class="card">
+    <div class="sec-title">🌟 Sunnatain (50)</div>
+    <div class="sec-sub">Daily Prophetic Practices</div>
+    <div class="divider"></div>
+    <div class="sunnah-grid" id="sunnah-list"></div>
+  </div>
+</div>
+
+<!-- ══ TASKS PAGE ══ -->
+<div class="page" id="page-tasks">
+  <div class="card">
+    <div class="sec-title">✅ Daily Tasks</div>
+    <div class="sec-sub">Aaj ka Islamic To-Do</div>
+    <div class="divider"></div>
+    <div id="task-list"></div>
+    <div class="task-progress"><div class="task-bar" id="task-bar" style="width:0%"></div></div>
+    <div class="task-count" id="task-count">0 / 10 tasks complete</div>
+    <button class="btn" style="margin-top:14px; width:100%;" onclick="resetTasks()">🔄 Reset Tasks</button>
+  </div>
+</div>
+
+<!-- ══ TASBEEHAT PAGE ══ -->
+<div class="page" id="page-tasbeehat">
+  <div class="card">
+    <div class="sec-title">📿 Tasbeehat</div>
+    <div class="sec-sub">Daily Dhikr Counter</div>
+    <div class="divider"></div>
+    <div class="tasbeeh-grid" id="tasbeeh-grid"></div>
+    <button class="btn" style="margin-top:20px; width:100%;" onclick="resetAll()">🔄 Sab Reset Karein</button>
+  </div>
+</div>
+
+<!-- ══ SELF IMPROVEMENT PAGE ══ -->
+<div class="page" id="page-improvement">
+  <div class="card">
+    <div class="sec-title">💪 Self Improvement</div>
+    <div class="sec-sub">Deen & Dunya — Roz Behtar Banein</div>
+    <div class="divider"></div>
+    <div class="improve-grid">
+      <div class="improve-card"><div class="improve-icon">📖</div><div class="improve-title">Daily Reading</div><div class="improve-desc">Roz 10 min Islamic ya self-help book parhein — ilm noor hai</div></div>
+      <div class="improve-card"><div class="improve-icon">🧠</div><div class="improve-title">New Skill</div><div class="improve-desc">Har hafta koi nai cheez seekhein — coding, language, cooking</div></div>
+      <div class="improve-card"><div class="improve-icon">🏃‍♀️</div><div class="improve-title">Health</div><div class="improve-desc">Roz 30 min walk — jism Allah ki amanah hai</div></div>
+      <div class="improve-card"><div class="improve-icon">🌙</div><div class="improve-title">Tahajjud</div><div class="improve-desc">Raat ki namaz — Allah ke qareeb hone ka sabse bada zariya</div></div>
+      <div class="improve-card"><div class="improve-icon">✍️</div><div class="improve-title">Gratitude Journal</div><div class="improve-desc">Roz shukar ke 3 cheezein likhein — mindset tabdeel hota hai</div></div>
+      <div class="improve-card"><div class="improve-icon">🤝</div><div class="improve-title">Sadaqah</div><div class="improve-desc">Roz ek nek kaam — choti nek bhi sadaqah hai</div></div>
+      <div class="improve-card"><div class="improve-icon">🎯</div><div class="improve-title">Goal Setting</div><div class="improve-desc">Har raat kal ke 3 goals likhein — planning sunnah hai</div></div>
+      <div class="improve-card"><div class="improve-icon">💤</div><div class="improve-title">Early Sleep</div><div class="improve-desc">Isha ke baad jaldi so jayen — Fajr ke liye fresh rahein</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>✨ <span>Al-Qalam Platform</span> — Complete Islamic Learning ✨</p>
+  <p style="margin-top:5px; font-size:0.75rem;">Abida | Section H | Started: 15 May 2025</p>
+</footer>
+
+<script>
+// ══ PAGE NAVIGATION ══
+function showPage(name, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  if(el) el.classList.add('active');
+  window.scrollTo(0,0);
+  return false;
+}
+
+// ══ SURAH LIST ══
+const surahs = [
+  {n:1,ar:"الفاتحة",en:"Al-Fatiha",v:7,t:"Meccan"},
+  {n:2,ar:"البقرة",en:"Al-Baqarah",v:286,t:"Medinan"},
+  {n:3,ar:"آل عمران",en:"Ali 'Imran",v:200,t:"Medinan"},
+  {n:4,ar:"النساء",en:"An-Nisa",v:176,t:"Medinan"},
+  {n:5,ar:"المائدة",en:"Al-Ma'idah",v:120,t:"Medinan"},
+  {n:6,ar:"الأنعام",en:"Al-An'am",v:165,t:"Meccan"},
+  {n:7,ar:"الأعراف",en:"Al-A'raf",v:206,t:"Meccan"},
+  {n:8,ar:"الأنفال",en:"Al-Anfal",v:75,t:"Medinan"},
+  {n:9,ar:"التوبة",en:"At-Tawbah",v:129,t:"Medinan"},
+  {n:10,ar:"يونس",en:"Yunus",v:109,t:"Meccan"},
+  {n:11,ar:"هود",en:"Hud",v:123,t:"Meccan"},
+  {n:12,ar:"يوسف",en:"Yusuf",v:111,t:"Meccan"},
+  {n:13,ar:"الرعد",en:"Ar-Ra'd",v:43,t:"Medinan"},
+  {n:14,ar:"إبراهيم",en:"Ibrahim",v:52,t:"Meccan"},
+  {n:15,ar:"الحجر",en:"Al-Hijr",v:99,t:"Meccan"},
+  {n:16,ar:"النحل",en:"An-Nahl",v:128,t:"Meccan"},
+  {n:17,ar:"الإسراء",en:"Al-Isra",v:111,t:"Meccan"},
+  {n:18,ar:"الكهف",en:"Al-Kahf",v:110,t:"Meccan"},
+  {n:19,ar:"مريم",en:"Maryam",v:98,t:"Meccan"},
+  {n:20,ar:"طه",en:"Ta-Ha",v:135,t:"Meccan"},
+  {n:21,ar:"الأنبياء",en:"Al-Anbiya",v:112,t:"Meccan"},
+  {n:22,ar:"الحج",en:"Al-Hajj",v:78,t:"Medinan"},
+  {n:23,ar:"المؤمنون",en:"Al-Mu'minun",v:118,t:"Meccan"},
+  {n:24,ar:"النور",en:"An-Nur",v:64,t:"Medinan"},
+  {n:25,ar:"الفرقان",en:"Al-Furqan",v:77,t:"Meccan"},
+  {n:26,ar:"الشعراء",en:"Ash-Shu'ara",v:227,t:"Meccan"},
+  {n:27,ar:"النمل",en:"An-Naml",v:93,t:"Meccan"},
+  {n:28,ar:"القصص",en:"Al-Qasas",v:88,t:"Meccan"},
+  {n:29,ar:"العنكبوت",en:"Al-Ankabut",v:69,t:"Meccan"},
+  {n:30,ar:"الروم",en:"Ar-Rum",v:60,t:"Meccan"},
+  {n:31,ar:"لقمان",en:"Luqman",v:34,t:"Meccan"},
+  {n:32,ar:"السجدة",en:"As-Sajdah",v:30,t:"Meccan"},
+  {n:33,ar:"الأحزاب",en:"Al-Ahzab",v:73,t:"Medinan"},
+  {n:34,ar:"سبأ",en:"Saba",v:54,t:"Meccan"},
+  {n:35,ar:"فاطر",en:"Fatir",v:45,t:"Meccan"},
+  {n:36,ar:"يس",en:"Ya-Sin",v:83,t:"Meccan"},
+  {n:37,ar:"الصافات",en:"As-Saffat",v:182,t:"Meccan"},
+  {n:38,ar:"ص",en:"Sad",v:88,t:"Meccan"},
+  {n:39,ar:"الزمر",en:"Az-Zumar",v:75,t:"Meccan"},
+  {n:40,ar:"غافر",en:"Ghafir",v:85,t:"Meccan"},
+  {n:41,ar:"فصلت",en:"Fussilat",v:54,t:"Meccan"},
+  {n:42,ar:"الشورى",en:"Ash-Shura",v:53,t:"Meccan"},
+  {n:43,ar:"الزخرف",en:"Az-Zukhruf",v:89,t:"Meccan"},
+  {n:44,ar:"الدخان",en:"Ad-Dukhan",v:59,t:"Meccan"},
+  {n:45,ar:"الجاثية",en:"Al-Jathiyah",v:37,t:"Meccan"},
+  {n:46,ar:"الأحقاف",en:"Al-Ahqaf",v:35,t:"Meccan"},
+  {n:47,ar:"محمد",en:"Muhammad",v:38,t:"Medinan"},
+  {n:48,ar:"الفتح",en:"Al-Fath",v:29,t:"Medinan"},
+  {n:49,ar:"الحجرات",en:"Al-Hujurat",v:18,t:"Medinan"},
+  {n:50,ar:"ق",en:"Qaf",v:45,t:"Meccan"},
+  {n:51,ar:"الذاريات",en:"Adh-Dhariyat",v:60,t:"Meccan"},
+  {n:52,ar:"الطور",en:"At-Tur",v:49,t:"Meccan"},
+  {n:53,ar:"النجم",en:"An-Najm",v:62,t:"Meccan"},
+  {n:54,ar:"القمر",en:"Al-Qamar",v:55,t:"Meccan"},
+  {n:55,ar:"الرحمن",en:"Ar-Rahman",v:78,t:"Medinan"},
+  {n:56,ar:"الواقعة",en:"Al-Waqi'ah",v:96,t:"Meccan"},
+  {n:57,ar:"الحديد",en:"Al-Hadid",v:29,t:"Medinan"},
+  {n:58,ar:"المجادلة",en:"Al-Mujadila",v:22,t:"Medinan"},
+  {n:59,ar:"الحشر",en:"Al-Hashr",v:24,t:"Medinan"},
+  {n:60,ar:"الممتحنة",en:"Al-Mumtahanah",v:13,t:"Medinan"},
+  {n:61,ar:"الصف",en:"As-Saf",v:14,t:"Medinan"},
+  {n:62,ar:"الجمعة",en:"Al-Jumu'ah",v:11,t:"Medinan"},
+  {n:63,ar:"المنافقون",en:"Al-Munafiqun",v:11,t:"Medinan"},
+  {n:64,ar:"التغابن",en:"At-Taghabun",v:18,t:"Medinan"},
+  {n:65,ar:"الطلاق",en:"At-Talaq",v:12,t:"Medinan"},
+  {n:66,ar:"التحريم",en:"At-Tahrim",v:12,t:"Medinan"},
+  {n:67,ar:"الملك",en:"Al-Mulk",v:30,t:"Meccan"},
+  {n:68,ar:"القلم",en:"Al-Qalam",v:52,t:"Meccan"},
+  {n:69,ar:"الحاقة",en:"Al-Haqqah",v:52,t:"Meccan"},
+  {n:70,ar:"المعارج",en:"Al-Ma'arij",v:44,t:"Meccan"},
+  {n:71,ar:"نوح",en:"Nuh",v:28,t:"Meccan"},
+  {n:72,ar:"الجن",en:"Al-Jinn",v:28,t:"Meccan"},
+  {n:73,ar:"المزمل",en:"Al-Muzzammil",v:20,t:"Meccan"},
+  {n:74,ar:"المدثر",en:"Al-Muddaththir",v:56,t:"Meccan"},
+  {n:75,ar:"القيامة",en:"Al-Qiyamah",v:40,t:"Meccan"},
+  {n:76,ar:"الإنسان",en:"Al-Insan",v:31,t:"Medinan"},
+  {n:77,ar:"المرسلات",en:"Al-Mursalat",v:50,t:"Meccan"},
+  {n:78,ar:"النبأ",en:"An-Naba",v:40,t:"Meccan"},
+  {n:79,ar:"النازعات",en:"An-Nazi'at",v:46,t:"Meccan"},
+  {n:80,ar:"عبس",en:"Abasa",v:42,t:"Meccan"},
+  {n:81,ar:"التكوير",en:"At-Takwir",v:29,t:"Meccan"},
+  {n:82,ar:"الإنفطار",en:"Al-Infitar",v:19,t:"Meccan"},
+  {n:83,ar:"المطففين",en:"Al-Mutaffifin",v:36,t:"Meccan"},
+  {n:84,ar:"الانشقاق",en:"Al-Inshiqaq",v:25,t:"Meccan"},
+  {n:85,ar:"البروج",en:"Al-Buruj",v:22,t:"Meccan"},
+  {n:86,ar:"الطارق",en:"At-Tariq",v:17,t:"Meccan"},
+  {n:87,ar:"الأعلى",en:"Al-A'la",v:19,t:"Meccan"},
+  {n:88,ar:"الغاشية",en:"Al-Ghashiyah",v:26,t:"Meccan"},
+  {n:89,ar:"الفجر",en:"Al-Fajr",v:30,t:"Meccan"},
+  {n:90,ar:"البلد",en:"Al-Balad",v:20,t:"Meccan"},
+  {n:91,ar:"الشمس",en:"Ash-Shams",v:15,t:"Meccan"},
+  {n:92,ar:"الليل",en:"Al-Layl",v:21,t:"Meccan"},
+  {n:93,ar:"الضحى",en:"Ad-Duhaa",v:11,t:"Meccan"},
+  {n:94,ar:"الشرح",en:"Ash-Sharh",v:8,t:"Meccan"},
+  {n:95,ar:"التين",en:"At-Tin",v:8,t:"Meccan"},
+  {n:96,ar:"العلق",en:"Al-Alaq",v:19,t:"Meccan"},
+  {n:97,ar:"القدر",en:"Al-Qadr",v:5,t:"Meccan"},
+  {n:98,ar:"البينة",en:"Al-Bayyinah",v:8,t:"Medinan"},
+  {n:99,ar:"الزلزلة",en:"Az-Zalzalah",v:8,t:"Medinan"},
+  {n:100,ar:"العاديات",en:"Al-Adiyat",v:11,t:"Meccan"},
+  {n:101,ar:"القارعة",en:"Al-Qari'ah",v:11,t:"Meccan"},
+  {n:102,ar:"التكاثر",en:"At-Takathur",v:8,t:"Meccan"},
+  {n:103,ar:"العصر",en:"Al-Asr",v:3,t:"Meccan"},
+  {n:104,ar:"الهمزة",en:"Al-Humazah",v:9,t:"Meccan"},
+  {n:105,ar:"الفيل",en:"Al-Fil",v:5,t:"Meccan"},
+  {n:106,ar:"قريش",en:"Quraysh",v:4,t:"Meccan"},
+  {n:107,ar:"الماعون",en:"Al-Ma'un",v:7,t:"Meccan"},
+  {n:108,ar:"الكوثر",en:"Al-Kawthar",v:3,t:"Meccan"},
+  {n:109,ar:"الكافرون",en:"Al-Kafirun",v:6,t:"Meccan"},
+  {n:110,ar:"النصر",en:"An-Nasr",v:3,t:"Medinan"},
+  {n:111,ar:"المسد",en:"Al-Masad",v:5,t:"Meccan"},
+  {n:112,ar:"الإخلاص",en:"Al-Ikhlas",v:4,t:"Meccan"},
+  {n:113,ar:"الفلق",en:"Al-Falaq",v:5,t:"Meccan"},
+  {n:114,ar:"الناس",en:"An-Nas",v:6,t:"Meccan"}
+];
+
+// Populate surah dropdown
+window.onload = function() {
+  const sel = document.getElementById('surah-select');
+  surahs.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.n;
+    opt.textContent = `${s.n}. ${s.ar} — ${s.en} (${s.v} ayaat)`;
+    sel.appendChild(opt);
+  });
+  initTasks();
+  initSunnatain();
+  initTasbeehat();
+};
+
+// ══ QURAN LOAD ══
+let currentAyat = [];
+let showEng = false;
+let currentPage = 1;
+const perPage = 10;
+
+async function loadSurah() {
+  const n = document.getElementById('surah-select').value;
+  if(!n) return;
+  const s = surahs[n-1];
+  currentPage = 1;
+
+  document.getElementById('surah-info-box').style.display = 'block';
+  document.getElementById('surah-ar-name').textContent = s.ar;
+  document.getElementById('surah-meta-text').textContent = `${s.en} • ${s.v} Ayaat • ${s.t}`;
+
+  document.getElementById('ayat-container').innerHTML = `<div id="loading-msg"><div class="spinner"></div>Quran load ho raha hai...</div>`;
+  document.getElementById('pagination').innerHTML = '';
+
+  try {
+    const [arRes, urRes, enRes] = await Promise.all([
+      fetch(`https://api.alquran.cloud/v1/surah/${n}`),
+      fetch(`https://api.alquran.cloud/v1/surah/${n}/ur.maududi`),
+      fetch(`https://api.alquran.cloud/v1/surah/${n}/en.asad`)
+    ]);
+    const arData = await arRes.json();
+    const urData = await urRes.json();
+    const enData = await enRes.json();
+
+    currentAyat = arData.data.ayahs.map((a,i) => ({
+      number: a.numberInSurah,
+      arabic: a.text,
+      urdu: urData.data.ayahs[i]?.text || '',
+      english: enData.data.ayahs[i]?.text || ''
+    }));
+    renderPage();
+  } catch(e) {
+    document.getElementById('ayat-container').innerHTML = `<div style="text-align:center;padding:30px;color:red;">❌ Internet connection check karein aur dobara try karein</div>`;
+  }
+}
+
+function renderPage() {
+  const start = (currentPage-1)*perPage;
+  const slice = currentAyat.slice(start, start+perPage);
+  let html = '';
+  slice.forEach(a => {
+    html += `<div class="ayat-item">
+      <div class="ayat-number">${a.number}</div>
+      <div class="ayat-arabic">${a.arabic}</div>
+      <div class="ayat-urdu">${a.urdu}</div>
+      <div class="ayat-english ${showEng?'show-english':''}">${a.english}</div>
+    </div>`;
+  });
+  document.getElementById('ayat-container').innerHTML = html;
+
+  // pagination
+  const total = Math.ceil(currentAyat.length / perPage);
+  let pg = '';
+  for(let i=1;i<=total;i++) {
+    pg += `<button class="page-btn ${i===currentPage?'active':''}" onclick="gotoPage(${i})">${i}</button>`;
+  }
+  document.getElementById('pagination').innerHTML = pg;
+  window.scrollTo(0,0);
+}
+
+function gotoPage(n) {
+  currentPage = n;
+  renderPage();
+}
+
+function toggleEnglish() {
+  showEng = !showEng;
+  document.querySelectorAll('.ayat-english').forEach(el => {
+    el.classList.toggle('show-english', showEng);
+  });
+}
+
+// ══ TASKS ══
+const taskData = [
+  'Fajr namaz ada karna',
+  'Quran ki ek ruku tilawat',
+  'Subah ka Azkar (Morning Duas)',
+  'Ek Hadees parhna',
+  'Ek Sunnah par amal karna',
+  'Zuhr + Asr namaz',
+  'Shaam ka Azkar (Evening Duas)',
+  'Maghrib + Isha namaz',
+  'Istighfar — 100 baar',
+  'Raat so ne se pehle 3 Qul + Ayatul Kursi'
+];
+
+let tasksDone = new Array(taskData.length).fill(false);
+
+function initTasks() {
+  renderTasks();
+}
+
+function renderTasks() {
+  let html = '';
+  taskData.forEach((t,i) => {
+    html += `<div class="task-item ${tasksDone[i]?'done':''}" onclick="toggleTask(${i})">
+      <div class="task-check">${tasksDone[i]?'✔':''}</div>
+      <div class="task-label">${t}</div>
+    </div>`;
+  });
+  document.getElementById('task-list').innerHTML = html;
+  const done = tasksDone.filter(Boolean).length;
+  const pct = (done/taskData.length)*100;
+  document.getElementById('task-bar').style.width = pct+'%';
+  document.getElementById('task-count').textContent = `${done} / ${taskData.length} tasks complete`;
+}
+
+function toggleTask(i) {
+  tasksDone[i] = !tasksDone[i];
+  renderTasks();
+}
+
+function resetTasks() {
+  tasksDone = new Array(taskData.length).fill(false);
+  renderTasks();
+}
+
+// ══ SUNNATAIN ══
+const sunnatainData = [
+  'Bismillah se shuru karna','Seedhe haath se khana pina',
+  'Neeche baith ke khana','3 saans mein paani peena',
+  'Miswak karna','Salaam karna',
+  'Ghar mein enter hote waqt dua','Khana khane ke baad Alhamdulillah',
+  'Subah uthte waqt dua','So ne se pehle Ayatul Kursi',
+  'Seedha pair se joota pehenna','Ulta pair se joota utaarna',
+  'Wudu ke baad Shahadat parhna','Masjid mein seedha pair pehle',
+  'Raat ko wudu kar ke sona','Kapde pehnte waqt Bismillah',
+  'Aaine mein dekhte waqt dua','Chheenk aane par Alhamdulillah',
+  'Chheenk sunne par Yarhamukallah','So ne se pehle 3 Qul parhna',
+  'Subah Fajr ke baad Zikr karna','Shaam ka Azkar parhna',
+  'Khana seedhe haath se parhna','Qabre dekh kar dua karna',
+  'Bazar mein daakhil hote waqt dua','Masjid se nikalte waqt dua',
+  'Wudu mein 3-3 baar dhona','Surah Mulk raat ko parhna',
+  'Jumuah ko Durood zyada parhna','Jumuah ko Surah Kahf parhna',
+  'Subah Surah Ikhlas 3 baar','Shaam Surah Ikhlas 3 baar',
+  'Ghar se nikalte waqt dua','Safar mein dua parhna',
+  'Khane se pehle haath dhona','Dahine karwat so na',
+  'So ne se pehle dua parhna','Uthne ke baad wudu karna',
+  'Naye kapde mein Bismillah','Buray sapne pe thoona bayin taraf',
+  'Khane mein aib na nikalna','Khana milkar khana',
+  'Musafahah (haath milana)','Bimaar ki iyaadat karna',
+  'Janazay mein shamil hona','Sadaqah rozana dena',
+  'Istighfar 100 baar roz','Durood 100 baar roz',
+  'Subah Bismillah ke saath uthna','Sona baad raat ki dua'
+];
+
+function initSunnatain() {
+  let html = '';
+  sunnatainData.forEach((s,i) => {
+    html += `<div class="sunnah-item"><div class="sunnah-num">${i+1}</div>${s}</div>`;
+  });
+  document.getElementById('sunnah-list').innerHTML = html;
+}
+
+// ══ TASBEEHAT ══
+const tasbeehData = [
+  {ar:'سُبْحَانَ اللهِ', meaning:'Allah pakizah hai', target:33},
+  {ar:'اَلْحَمْدُ لِلّٰهِ', meaning:'Shukar Allah ka', target:33},
+  {ar:'اَللهُ اَكْبَرُ', meaning:'Allah sabse bada hai', target:34},
+  {ar:'لَا إِلٰهَ إِلَّا اللهُ', meaning:'Koi ilah nahi siwaye Allah ke', target:100},
+  {ar:'أَسْتَغْفِرُ اللهَ', meaning:'Allah se maafi mangta hun', target:100},
+  {ar:'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', meaning:'Darood Shareef', target:100}
+];
+let counts = new Array(tasbeehData.length).fill(0);
+
+function initTasbeehat() {
+  renderTasbeehat();
+}
+
+function renderTasbeehat() {
+  let html = '';
+  tasbeehData.forEach((t,i) => {
+    const done = counts[i] >= t.target;
+    html += `<div class="tasbeeh-card ${done?'tasbeeh-done':''}">
+      <div class="tasbeeh-arabic">${t.ar}</div>
+      <div class="tasbeeh-meaning">${t.meaning}</div>
+      <div class="tasbeeh-counter">${counts[i]}</div>
+      <div class="tasbeeh-target">Target: ${t.target} ${done?'✅':''}</div>
+      <div class="tasbeeh-btns">
+        <button class="t-btn" onclick="addCount(${i})">+1</button>
+        <button class="t-btn" onclick="addCount(${i},10)">+10</button>
+        <button class="t-btn t-reset" onclick="resetOne(${i})">Reset</button>
+      </div>
+    </div>`;
+  });
+  document.getElementById('tasbeeh-grid').innerHTML = html;
+}
+
+function addCount(i, n=1) {
+  counts[i] = Math.min(counts[i]+n, tasbeehData[i].target);
+  renderTasbeehat();
+}
+function resetOne(i) { counts[i]=0; renderTasbeehat(); }
+function resetAll() { counts = new Array(tasbeehData.length).fill(0); renderTasbeehat(); }
+</script>
+</body>
+</html>
